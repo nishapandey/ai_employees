@@ -1,0 +1,414 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "username": "admin",
+      "email": "alex.morgan@harperstudio.com",
+      "first_name": "Alex",
+      "last_name": "Morgan",
+      "is_staff": true,
+      "is_superuser": true,
+      "is_active": true,
+      "password": "pbkdf2_sha256$1500000$26FY6hHBJnIRJkd7sBOTbB$vv9u4rke7V5sK71Mx5pYeTD7QWwj41NUqCmGnl+tvY0=",
+      "date_joined": "2024-01-01T00:00:00Z",
+      "last_login": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "username": "james.carter",
+      "email": "james.carter@gmail.com",
+      "first_name": "James",
+      "last_name": "Carter",
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true,
+      "password": "pbkdf2_sha256$1500000$26FY6hHBJnIRJkd7sBOTbB$vv9u4rke7V5sK71Mx5pYeTD7QWwj41NUqCmGnl+tvY0=",
+      "date_joined": "2024-01-01T00:00:00Z",
+      "last_login": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "username": "emily.brooks",
+      "email": "emily.brooks@gmail.com",
+      "first_name": "Emily",
+      "last_name": "Brooks",
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true,
+      "password": "pbkdf2_sha256$1500000$26FY6hHBJnIRJkd7sBOTbB$vv9u4rke7V5sK71Mx5pYeTD7QWwj41NUqCmGnl+tvY0=",
+      "date_joined": "2024-01-01T00:00:00Z",
+      "last_login": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 4,
+    "fields": {
+      "username": "michael.reed",
+      "email": "michael.reed@gmail.com",
+      "first_name": "Michael",
+      "last_name": "Reed",
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true,
+      "password": "pbkdf2_sha256$1500000$26FY6hHBJnIRJkd7sBOTbB$vv9u4rke7V5sK71Mx5pYeTD7QWwj41NUqCmGnl+tvY0=",
+      "date_joined": "2024-01-01T00:00:00Z",
+      "last_login": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "orders.product",
+    "pk": 1,
+    "fields": {
+      "name": "Harbor Light, Oil on Canvas",
+      "description": "Original coastal landscape in oil. Morning light on a New England harbor, 24 by 36 inches, ready to hang.",
+      "price": "2800.00",
+      "category": "Landscape",
+      "in_stock": true,
+      "image": "products/harbor-light.jpg"
+    }
+  },
+  {
+    "model": "orders.product",
+    "pk": 2,
+    "fields": {
+      "name": "Midnight in Brooklyn",
+      "description": "Cityscape oil painting of a rainy Brooklyn street at night. Gallery-wrapped canvas, 30 by 40 inches.",
+      "price": "3400.00",
+      "category": "Cityscape",
+      "in_stock": true,
+      "image": "products/midnight-brooklyn.jpg"
+    }
+  },
+  {
+    "model": "orders.product",
+    "pk": 3,
+    "fields": {
+      "name": "Sunflowers After Rain",
+      "description": "Still life of sunflowers in a ceramic vase, painted in oil with a muted linen background. 20 by 24 inches.",
+      "price": "4200.00",
+      "category": "Still Life",
+      "in_stock": true,
+      "image": "products/sunflowers.jpg"
+    }
+  },
+  {
+    "model": "orders.product",
+    "pk": 4,
+    "fields": {
+      "name": "Desert Mesa at Dusk",
+      "description": "Southwest landscape in oil. Red rock mesas under a violet dusk sky, 36 by 48 inches, unframed.",
+      "price": "4600.00",
+      "category": "Landscape",
+      "in_stock": true,
+      "image": "products/desert-mesa.jpg"
+    }
+  },
+  {
+    "model": "orders.product",
+    "pk": 5,
+    "fields": {
+      "name": "Abstract No. 7 in Blue",
+      "description": "Large abstract acrylic with layered cobalt, slate, and cream. 40 by 40 inches on stretched canvas.",
+      "price": "3900.00",
+      "category": "Abstract",
+      "in_stock": true,
+      "image": "products/abstract-blue.jpg"
+    }
+  },
+  {
+    "model": "orders.product",
+    "pk": 6,
+    "fields": {
+      "name": "Portrait of Eleanor",
+      "description": "Commission-style oil portrait of a seated woman in natural window light. 18 by 24 inches, varnished.",
+      "price": "6800.00",
+      "category": "Portrait",
+      "in_stock": true,
+      "image": "products/portrait-eleanor.jpg"
+    }
+  },
+  {
+    "model": "orders.product",
+    "pk": 7,
+    "fields": {
+      "name": "Autumn Orchard",
+      "description": "Landscape of an apple orchard in peak fall color. Oil on linen, 24 by 30 inches, includes a simple maple frame.",
+      "price": "3200.00",
+      "category": "Landscape",
+      "in_stock": true,
+      "image": "products/autumn-orchard.jpg"
+    }
+  },
+  {
+    "model": "orders.product",
+    "pk": 8,
+    "fields": {
+      "name": "The Red Barn",
+      "description": "Rural scene of a weathered red barn and wheat field. Oil on canvas, 30 by 40 inches.",
+      "price": "5500.00",
+      "category": "Landscape",
+      "in_stock": true,
+      "image": "products/red-barn.jpg"
+    }
+  },
+  {
+    "model": "orders.product",
+    "pk": 9,
+    "fields": {
+      "name": "Hand-Carved Gold Frame, 24x36",
+      "description": "Traditional gold leaf frame sized for 24 by 36 inch canvases. Includes hanging hardware and a linen liner.",
+      "price": "499.00",
+      "category": "Framing",
+      "in_stock": true,
+      "image": "products/gold-frame.jpg"
+    }
+  },
+  {
+    "model": "orders.product",
+    "pk": 10,
+    "fields": {
+      "name": "Museum Glass Print, Limited Edition",
+      "description": "Signed limited-edition giclee of Harbor Light, edition of 50. Printed on cotton rag and glazed with museum glass.",
+      "price": "89.00",
+      "category": "Print",
+      "in_stock": true,
+      "image": "products/museum-print.jpg"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "product": 3,
+      "product_name": "Sunflowers After Rain",
+      "amount": "4200.00",
+      "status": "dispatched",
+      "carrier": "FedEx",
+      "tracking_number": "FD99281733",
+      "delivery": "14 Beacon Street, Boston, MA 02108",
+      "created_at": "2025-04-26T10:30:00Z",
+      "updated_at": "2025-04-26T10:30:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "product": 2,
+      "product_name": "Midnight in Brooklyn",
+      "amount": "3400.00",
+      "status": "delivered",
+      "carrier": "UPS",
+      "tracking_number": "UP44729103",
+      "delivery": "14 Beacon Street, Boston, MA 02108",
+      "created_at": "2025-03-11T14:00:00Z",
+      "updated_at": "2025-03-11T14:00:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 3,
+    "fields": {
+      "user": 2,
+      "product": 9,
+      "product_name": "Hand-Carved Gold Frame, 24x36",
+      "amount": "499.00",
+      "status": "delivered",
+      "carrier": "UPS",
+      "tracking_number": "UP88103742",
+      "delivery": "14 Beacon Street, Boston, MA 02108",
+      "created_at": "2025-02-16T09:15:00Z",
+      "updated_at": "2025-02-16T09:15:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 4,
+    "fields": {
+      "user": 2,
+      "product": 10,
+      "product_name": "Museum Glass Print, Limited Edition",
+      "amount": "89.00",
+      "status": "cancelled",
+      "carrier": "",
+      "tracking_number": "",
+      "delivery": "14 Beacon Street, Boston, MA 02108",
+      "created_at": "2025-04-28T16:45:00Z",
+      "updated_at": "2025-04-28T16:45:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 5,
+    "fields": {
+      "user": 2,
+      "product": 5,
+      "product_name": "Abstract No. 7 in Blue",
+      "amount": "3900.00",
+      "status": "pending",
+      "carrier": "",
+      "tracking_number": "",
+      "delivery": "14 Beacon Street, Boston, MA 02108",
+      "created_at": "2025-04-30T20:00:00Z",
+      "updated_at": "2025-04-30T20:00:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 6,
+    "fields": {
+      "user": 3,
+      "product": 6,
+      "product_name": "Portrait of Eleanor",
+      "amount": "6800.00",
+      "status": "dispatched",
+      "carrier": "FedEx",
+      "tracking_number": "FD556612309",
+      "delivery": "418 West 20th Street, New York, NY 10011",
+      "created_at": "2025-04-27T11:00:00Z",
+      "updated_at": "2025-04-27T11:00:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 7,
+    "fields": {
+      "user": 4,
+      "product": 4,
+      "product_name": "Desert Mesa at Dusk",
+      "amount": "4600.00",
+      "status": "delivered",
+      "carrier": "UPS",
+      "tracking_number": "UP77412390",
+      "delivery": "915 Pine Street, Seattle, WA 98101",
+      "created_at": "2025-03-01T08:30:00Z",
+      "updated_at": "2025-03-01T08:30:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 8,
+    "fields": {
+      "user": 4,
+      "product": 1,
+      "product_name": "Harbor Light, Oil on Canvas",
+      "amount": "2800.00",
+      "status": "delivered",
+      "carrier": "FedEx",
+      "tracking_number": "FD33219876",
+      "delivery": "915 Pine Street, Seattle, WA 98101",
+      "created_at": "2025-03-15T13:20:00Z",
+      "updated_at": "2025-03-15T13:20:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 9,
+    "fields": {
+      "user": 4,
+      "product": 8,
+      "product_name": "The Red Barn",
+      "amount": "5500.00",
+      "status": "dispatched",
+      "carrier": "FedEx",
+      "tracking_number": "FD10293847",
+      "delivery": "915 Pine Street, Seattle, WA 98101",
+      "created_at": "2025-04-25T17:10:00Z",
+      "updated_at": "2025-04-25T17:10:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 10,
+    "fields": {
+      "user": 3,
+      "product": 7,
+      "product_name": "Autumn Orchard",
+      "amount": "3200.00",
+      "status": "pending",
+      "carrier": "",
+      "tracking_number": "",
+      "delivery": "418 West 20th Street, New York, NY 10011",
+      "created_at": "2025-05-01T10:00:00Z",
+      "updated_at": "2025-05-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 1,
+    "fields": {
+      "order": 3,
+      "user": 2,
+      "reason": "The gold frame arrived cracked along the lower rail.",
+      "status": "approved",
+      "created_at": "2025-02-20T10:00:00Z",
+      "updated_at": "2025-02-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 2,
+    "fields": {
+      "order": 2,
+      "user": 2,
+      "reason": "The canvas was warped when the crate was opened.",
+      "status": "rejected",
+      "created_at": "2025-03-20T14:30:00Z",
+      "updated_at": "2025-03-22T14:30:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 3,
+    "fields": {
+      "order": 7,
+      "user": 4,
+      "reason": "The colors do not match the listing photo, and the varnish is cloudy.",
+      "status": "approved",
+      "created_at": "2025-03-10T09:00:00Z",
+      "updated_at": "2025-03-12T09:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 4,
+    "fields": {
+      "order": 8,
+      "user": 4,
+      "reason": "Paint is flaking on the lower left corner of the canvas.",
+      "status": "pending",
+      "created_at": "2025-03-25T16:00:00Z",
+      "updated_at": "2025-03-25T16:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 5,
+    "fields": {
+      "order": 1,
+      "user": 2,
+      "reason": "The painting was shipped five days ago and still has not arrived. I would like a refund.",
+      "status": "pending",
+      "created_at": "2025-04-30T11:00:00Z",
+      "updated_at": "2025-04-30T11:00:00Z"
+    }
+  }
+]
