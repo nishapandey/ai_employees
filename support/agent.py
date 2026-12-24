@@ -98,15 +98,6 @@ def execute_tool(tool_name, tool_input, conversation_id=None):
         return check_delivery_status(tool_input["tracking_number"], tool_input["carrier"])
 
 
-def get_agent_response(prompt):
-    response = client.chat.completions.create(
-        model=settings.AGENT_MODEL,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=settings.AGENT_MAX_TOKENS,
-    )
-    return response.choices[0].message.content
-
-
 def run_support_agent(user_message, conversation_id, order_id, user_id):
     """Answer a customer message using order context and available tools."""
     order = get_order_details(order_id)
