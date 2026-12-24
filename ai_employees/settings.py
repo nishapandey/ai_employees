@@ -28,6 +28,10 @@ DEBUG = True
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='').split(',')
 
+AGENT_API_KEY = config('AGENT_API_KEY')
+AGENT_MODEL = config('AGENT_MODEL')
+AGENT_BASE_URL = config('AGENT_BASE_URL')
+AGENT_MAX_TOKENS = config('AGENT_MAX_TOKENS', cast=int)
 
 # Application definition
 
