@@ -169,6 +169,7 @@
       font-weight: 500;
     }
 
+    .badge-rejected,
     .badge-denied {
       background: #f8d7da;
       color: #58151c;
@@ -325,7 +326,12 @@
         <h6>Refund History</h6>
         {% for refund in refunds %}
         <div class="refund-item">
-          <span class="refund-reason">{{ refund.reason }}</span>
+          <div>
+            <div class="refund-reason">{{ refund.reason }}</div>
+            <div style="font-size:11px;color:#6c757d;margin-top:4px;">
+              Requested {{ refund.created_at|date:"d M Y" }}
+            </div>
+          </div>
           <span class="badge-{{ refund.status }}">
             {{ refund.get_status_display }}
           </span>
@@ -409,7 +415,13 @@
     const chatBox = document.getElementById("chat-box");
 
     chatBox.classList.add("visible")
+    const messages = document.getElementById("chat-messages");
+    messages.scrollTop = messages.scrollHeight;
   }
+
+  {% if previous_messages %}
+  document.addEventListener("DOMContentLoaded", showChat);
+  {% endif %}
 
   function appendMessage(text, type){
     const messages = document.getElementById("chat-messages");
