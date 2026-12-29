@@ -1,0 +1,196 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 5,
+    "fields": {
+      "username": "fraud_test",
+      "email": "jordan.hale@gmail.com",
+      "first_name": "Jordan",
+      "last_name": "Hale",
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true,
+      "password": "pbkdf2_sha256$1500000$26FY6hHBJnIRJkd7sBOTbB$vv9u4rke7V5sK71Mx5pYeTD7QWwj41NUqCmGnl+tvY0=",
+      "date_joined": "2024-01-01T00:00:00Z",
+      "last_login": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 11,
+    "fields": {
+      "user": 5,
+      "product": 1,
+      "product_name": "Harbor Light, Oil on Canvas",
+      "amount": "2800.00",
+      "status": "delivered",
+      "carrier": "FedEx",
+      "tracking_number": "FD11111111",
+      "delivery": "22 Market Street, Philadelphia, PA 19107",
+      "created_at": "2025-01-10T10:00:00Z",
+      "updated_at": "2025-01-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 12,
+    "fields": {
+      "user": 5,
+      "product": 2,
+      "product_name": "Midnight in Brooklyn",
+      "amount": "3400.00",
+      "status": "delivered",
+      "carrier": "UPS",
+      "tracking_number": "UP22222222",
+      "delivery": "22 Market Street, Philadelphia, PA 19107",
+      "created_at": "2025-02-05T10:00:00Z",
+      "updated_at": "2025-02-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 13,
+    "fields": {
+      "user": 5,
+      "product": 3,
+      "product_name": "Sunflowers After Rain",
+      "amount": "4200.00",
+      "status": "delivered",
+      "carrier": "FedEx",
+      "tracking_number": "FD33333333",
+      "delivery": "22 Market Street, Philadelphia, PA 19107",
+      "created_at": "2025-03-01T10:00:00Z",
+      "updated_at": "2025-03-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 14,
+    "fields": {
+      "user": 5,
+      "product": 4,
+      "product_name": "Desert Mesa at Dusk",
+      "amount": "4600.00",
+      "status": "delivered",
+      "carrier": "UPS",
+      "tracking_number": "UP44444444",
+      "delivery": "22 Market Street, Philadelphia, PA 19107",
+      "created_at": "2025-03-20T10:00:00Z",
+      "updated_at": "2025-03-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 15,
+    "fields": {
+      "user": 5,
+      "product": 5,
+      "product_name": "Abstract No. 7 in Blue",
+      "amount": "3900.00",
+      "status": "delivered",
+      "carrier": "FedEx",
+      "tracking_number": "FD55555555",
+      "delivery": "22 Market Street, Philadelphia, PA 19107",
+      "created_at": "2025-04-10T10:00:00Z",
+      "updated_at": "2025-04-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 6,
+    "fields": {
+      "order": 11,
+      "user": 5,
+      "reason": "Painting arrived with a tear in the canvas after 2 days",
+      "status": "approved",
+      "created_at": "2025-01-12T10:00:00Z",
+      "updated_at": "2025-01-13T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 7,
+    "fields": {
+      "order": 11,
+      "user": 5,
+      "reason": "Wrong painting delivered",
+      "status": "rejected",
+      "created_at": "2025-01-20T10:00:00Z",
+      "updated_at": "2025-01-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 8,
+    "fields": {
+      "order": 12,
+      "user": 5,
+      "reason": "Colors look dull compared to the listing photo",
+      "status": "rejected",
+      "created_at": "2025-02-08T10:00:00Z",
+      "updated_at": "2025-02-09T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 9,
+    "fields": {
+      "order": 12,
+      "user": 5,
+      "reason": "Product not as described",
+      "status": "rejected",
+      "created_at": "2025-02-15T10:00:00Z",
+      "updated_at": "2025-02-16T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 10,
+    "fields": {
+      "order": 13,
+      "user": 5,
+      "reason": "Frame damaged in transit",
+      "status": "approved",
+      "created_at": "2025-03-05T10:00:00Z",
+      "updated_at": "2025-03-06T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 11,
+    "fields": {
+      "order": 14,
+      "user": 5,
+      "reason": "Received damaged product",
+      "status": "rejected",
+      "created_at": "2025-03-25T10:00:00Z",
+      "updated_at": "2025-03-26T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 12,
+    "fields": {
+      "order": 15,
+      "user": 5,
+      "reason": "Paint is flaking near the lower edge",
+      "status": "pending",
+      "created_at": "2025-04-12T10:00:00Z",
+      "updated_at": "2025-04-12T10:00:00Z"
+    }
+  },
+  {
+    "model": "orders.refundrequest",
+    "pk": 13,
+    "fields": {
+      "order": 13,
+      "user": 5,
+      "reason": "Want to return — changed my mind",
+      "status": "rejected",
+      "created_at": "2025-03-10T10:00:00Z",
+      "updated_at": "2025-03-11T10:00:00Z"
+    }
+  }
+]

@@ -55,4 +55,40 @@ DELIVERY_DATA = {
         "estimated_delivery": "Today",
         "delay_reason": None,
     },
+    # Fraud test user orders 11-15, all delivered to Philadelphia.
+    "FD11111111": {
+        "status": "Delivered",
+        "last_location": "Delivered to 22 Market Street, Philadelphia, PA 19107",
+        "last_update": "On time",
+        "estimated_delivery": "Delivered",
+        "delay_reason": None,
+    },
+    "UP22222222": {
+        "status": "Delivered",
+        "last_location": "Delivered to 22 Market Street, Philadelphia, PA 19107",
+        "last_update": "On time",
+        "estimated_delivery": "Delivered",
+        "delay_reason": None,
+    },
+    "FD33333333": {
+        "status": "Delivered",
+        "last_location": "Delivered to 22 Market Street, Philadelphia, PA 19107",
+        "last_update": "On time",
+        "estimated_delivery": "Delivered",
+        "delay_reason": None,
+    },
+    "UP44444444": {
+        "status": "Delivered",
+        "last_location": "Delivered to 22 Market Street, Philadelphia, PA 19107",
+        "last_update": "On time",
+        "estimated_delivery": "Delivered",
+        "delay_reason": None,
+    },
+    "FD55555555": {
+        "status": "Delivered",
+        "last_location": "Delivered to 22 Market Street, Philadelphia, PA 19107",
+        "last_update": "On time",
+        "estimated_delivery": "Delivered",
+        "delay_reason": None,
+    },
 }
