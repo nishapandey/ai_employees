@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart — Harper Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background: #f0f4f8;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar {
+      background: #1a1a2e;
+      padding: 14px 24px;
+    }
+
+    .navbar-brand {
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+    }
+
+    .navbar-brand:hover {
+      color: #fff;
+    }
+
+    .nav-link-btn {
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+      text-decoration: none;
+      margin-left: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .nav-link-btn:hover {
+      color: #fff;
+    }
+
+    .page-header {
+      padding: 32px 0 16px;
+    }
+
+    .page-header h5 {
+      font-weight: 700;
+      color: #1a1a2e;
+      margin: 0;
+    }
+
+    .page-header p {
+      color: #6c757d;
+      font-size: 13px;
+      margin: 4px 0 0;
+    }
+
+    .cart-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .product-thumb {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background: #f1f3f5;
+      margin-right: 14px;
+    }
+
+    .cart-product {
+      font-weight: 600;
+      color: #1a1a2e;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .cart-meta {
+      font-size: 12px;
+      color: #6c757d;
+      margin: 4px 0 0;
+    }
+
+    .qty-input {
+      width: 72px;
+      border-radius: 8px;
+      border: 1px solid #dee2e6;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .btn-dark-sm {
+      background: #1a1a2e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 12px;
+    }
+
+    .btn-dark-sm:hover {
+      background: #2d2d4e;
+      color: #fff;
+    }
+
+    .btn-outline-sm {
+      background: #fff;
+      color: #495057;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .summary-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .alert-soft {
+      background: #eef6ff;
+      color: #084298;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar d-flex align-items-center justify-content-between">
+  <a href="{% url 'home' %}" class="navbar-brand">Harper Studio</a>
+  <div class="d-flex align-items-center">
+    <a href="{% url 'home' %}" class="nav-link-btn">Shop</a>
+    <a href="{% url 'cart_detail' %}" class="nav-link-btn">
+      Cart{% if cart_item_count %} ({{ cart_item_count }}){% endif %}
+    </a>
+    {% if request.user.is_authenticated %}
+      <a href="{% url 'orders_list' %}" class="nav-link-btn">My Orders</a>
+      <span class="nav-link-btn">Hi, {{ request.user.first_name }}</span>
+      <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="nav-link-btn">Logout</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}" class="nav-link-btn">Sign In</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h5>Your Cart</h5>
+    <p>{{ cart_item_count }} item{{ cart_item_count|pluralize }}</p>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+    <div class="alert-soft">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% if cart_items %}
+  <div class="row g-3">
+    <div class="col-md-8">
+      {% for item in cart_items %}
+      <div class="cart-card">
+        <div class="d-flex align-items-center">
+          {% if item.product.image %}
+          <img class="product-thumb" src="{{ item.product.image.url }}" alt="{{ item.product.name }}"/>
+          {% endif %}
+          <div>
+            <p class="cart-product">{{ item.product.name }}</p>
+            <p class="cart-meta">{{ item.product.category }} · ${{ item.product.price }} each</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <form method="POST" action="{% url 'update_cart' item.product.id %}" class="d-flex align-items-center gap-2">
+            {% csrf_token %}
+            <input class="qty-input" type="number" name="quantity" min="1" value="{{ item.quantity }}"/>
+            <button type="submit" class="btn-outline-sm">Update</button>
+          </form>
+          <form method="POST" action="{% url 'remove_from_cart' item.product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-outline-sm">Remove</button>
+          </form>
+          <span style="font-weight:700;color:#1a1a2e;min-width:80px;text-align:right;">
+            ${{ item.line_total }}
+          </span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="col-md-4">
+      <div class="summary-card">
+        <div class="d-flex justify-content-between mb-3">
+          <span style="color:#6c757d;font-size:14px;">Subtotal</span>
+          <span style="font-weight:700;color:#1a1a2e;">${{ cart_total }}</span>
+        </div>
+        <p style="font-size:12px;color:#6c757d;margin-bottom:16px;">
+          Checkout places orders through the studio desk in this demo. Sign in to track existing purchases with Sophie.
+        </p>
+        <a href="{% url 'home' %}" class="btn-dark-sm d-inline-block text-decoration-none">Continue shopping</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div style="text-align:center;padding:60px 0;color:#6c757d;">
+    <p>Your cart is empty.</p>
+    <a href="{% url 'home' %}" class="btn-dark-sm d-inline-block text-decoration-none mt-2">Browse artworks</a>
+  </div>
+  {% endif %}
+</div>
+
+</body>
+</html>
