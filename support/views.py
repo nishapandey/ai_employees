@@ -53,7 +53,6 @@ def chat(request, order_id):
 @staff_member_required
 def dashboard(request):
     conversations = Conversation.objects.all().order_by("-created_at")
-    print('conversations===>', conversations)
     context = {
         'conversations': conversations,
     }

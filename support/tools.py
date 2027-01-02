@@ -58,7 +58,6 @@ def check_delivery_status(tracking_number, carrier):
 
 
 def get_customer_risk_profile(user_id):
-    print('user_id==>', user_id)
     refunds = RefundRequest.objects.filter(user_id=user_id)
     orders = Order.objects.filter(user_id=user_id)
 

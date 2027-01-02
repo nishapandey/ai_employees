@@ -50,6 +50,7 @@ Your responsibilities:
 - Consider the customer's refund history
 - Make a fair and final refund decision
 - Give a clear reason for your decision
+- Be clear and concise in your replies
 
 Your decision options:
 - Approve refund — if the case is genuine and within policy
@@ -61,6 +62,7 @@ Important rules:
 - Base decision on facts — not emotions
 - Always give a specific reason for your decision
 - Keep your response concise and professional
+- Keep replies concise and conversational. Maximum 3-4 sentences. No long paragraphs.
 """
 
 RISK_SYSTEM_PROMPT = """
@@ -86,6 +88,7 @@ Important:
 - Be objective — base verdict on data only
 - One bad refund does not make someone fraudulent
 - Look for patterns — not isolated incidents
+- Keep replies concise and conversational. Maximum 3-4 sentences. No long paragraphs.
 """
 
 
@@ -254,7 +257,6 @@ def execute_tool(tool_name, tool_input, conversation_id=None):
         )
 
     if tool_name == "get_customer_risk_profile":
-        print("calling get_customer_risk_profile=====>", tool_input["user_id"])
         _log(
             conversation_id,
             "risk",
@@ -264,21 +266,17 @@ def execute_tool(tool_name, tool_input, conversation_id=None):
 
     if tool_name == "escalate_to_manager":
         case_summary = tool_input["case_summary"]
-        print("escalating to manager=====>", case_summary)
-        _log(conversation_id, "manager", f"Escalated: {case_summary[:200]}")
+        _log(conversation_id, "manager", f"Escalated: {case_summary[:400]}")
         decision = run_manager_agent(case_summary, conversation_id)
-        print("decision===>", decision)
         return decision
 
     if tool_name == "assess_fraud_risk":
-        print("consulting risk agent=====>", tool_input["user_id"])
         _log(
             conversation_id,
             "manager",
             "Consulting risk agent for fraud assessment...",
         )
         verdict = run_risk_agent(tool_input["user_id"], conversation_id)
-        print("risk verdict===>", verdict)
         return verdict
 
     return {"error": f"Unknown tool: {tool_name}"}
@@ -302,11 +300,11 @@ def _run_tool_loop(system_prompt, messages, tools, conversation_id, event_type):
         if not message.tool_calls:
             content = message.content or ""
             if event_type == "risk":
-                _log(conversation_id, event_type, f"Verdict: {content[:200]}")
+                _log(conversation_id, event_type, f"Verdict: {content[:400]}")
             elif event_type == "manager":
-                _log(conversation_id, event_type, f"Decision: {content[:200]}")
+                _log(conversation_id, event_type, f"Decision: {content[:400]}")
             else:
-                _log(conversation_id, event_type, content[:200])
+                _log(conversation_id, event_type, content[:400])
             return content
 
         working_messages.append({
@@ -328,11 +326,9 @@ def _run_tool_loop(system_prompt, messages, tools, conversation_id, event_type):
         for tool_call in message.tool_calls:
             tool_name = tool_call.function.name
             tool_input = json.loads(tool_call.function.arguments or "{}")
-            print("tool_call=====>", tool_name, tool_input)
             _log(conversation_id, "tool_call", f"{tool_name}: {tool_input}")
             result = execute_tool(tool_name, tool_input, conversation_id)
-            print("tool_result=====>", tool_name, result)
-            _log(conversation_id, "tool_result", f"{tool_name}: {str(result)[:200]}")
+            _log(conversation_id, "tool_result", f"{tool_name}: {str(result)[:400]}")
             working_messages.append({
                 "role": "tool",
                 "tool_call_id": tool_call.id,
@@ -349,7 +345,7 @@ def run_support_agent(user_message, conversation_id, order_id, user_id):
             f"Customer message: {user_message}"
         ),
     }]
-    _log(conversation_id, "support", user_message[:200])
+    _log(conversation_id, "support", user_message[:400])
     reply = _run_tool_loop(
         SUPPORT_SYSTEM_PROMPT,
         messages,
@@ -361,7 +357,7 @@ def run_support_agent(user_message, conversation_id, order_id, user_id):
 
 
 def run_manager_agent(case_summary, conversation_id):
-    _log(conversation_id, "manager", f"Case received for review: {case_summary[:200]}")
+    _log(conversation_id, "manager", f"Case received for review: {case_summary[:400]}")
     messages = [{"role": "user", "content": case_summary}]
     return _run_tool_loop(
         MANAGER_SYSTEM_PROMPT,
@@ -373,7 +369,6 @@ def run_manager_agent(case_summary, conversation_id):
 
 
 def run_risk_agent(user_id, conversation_id=None):
-    print("starting fraud assessment=====>", user_id)
     _log(conversation_id, "risk", f"Starting fraud assessment for user {user_id}")
 
     messages = [{
@@ -390,5 +385,4 @@ def run_risk_agent(user_id, conversation_id=None):
         conversation_id,
         "risk",
     )
-    print("verdict===>", verdict)
     return verdict

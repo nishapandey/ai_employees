@@ -61,16 +61,20 @@
                {% for log in agentlogs %}
               <div>
                 <div class="d-flex align-items-center gap-2 mb-1">
-                {% if log.event_type == "tool_call" %}
+                {% if log.event_type == "support" %}
+                  <span class="badge bg-info text-dark mb-1" style="font-size:10px;">{{ conversation.user.first_name }} {{ conversation.user.last_name }}</span>
+                {% elif log.event_type == "tool_call" %}
                   <span class="badge bg-primary mb-1" style="font-size:10px;">tool_call</span>
                 {% elif log.event_type == "tool_result" %}
                   <span class="badge bg-secondary mb-1" style="font-size:10px;">tool_result</span>
                 {% elif log.event_type == "manager" %}
                   <span class="badge bg-warning text-dark mb-1" style="font-size:10px;">manager</span>
                 {% elif log.event_type == "risk" %}
-                    <span class="badge bg-danger mb-1" style="font-size:10px;">risk</span>
+                  <span class="badge bg-danger mb-1" style="font-size:10px;">risk</span>
+                {% elif log.event_type == "final" %}
+                  <span class="badge bg-success mb-1" style="font-size:10px;">final</span>
                 {% else %}
-                    <span class="badge bg-success mb-1" style="font-size:10px;">final</span>
+                  <span class="badge bg-secondary mb-1" style="font-size:10px;">{{ log.event_type }}</span>
                 {% endif %}
                   <span class="text-muted" style="font-size:11px;">{{ log.created_at | date:"h:i A" }}</span>
                 </div>
@@ -131,6 +135,9 @@
       const time = new Date().toLocaleTimeString([],  {hour: '2-digit', minute: '2-digit', hour12: true});
 
       const badgeColors = {
+        "support": "bg-info text-dark",
+        "user": "bg-info text-dark",
+        "user_message": "bg-info text-dark",
         "tool_call": "bg-primary",
         "tool_result": "bg-secondary",
         "manager": "bg-warning text-dark",
@@ -138,12 +145,15 @@
         "final": "bg-success"
       }
 
-      const badgeColor = badgeColors[type] || bg-secondary; // badgeColors["manager"]
+      const badgeColor = badgeColors[type] || "bg-secondary";
+      const badgeLabel = (type === "support" || type === "user_message")
+        ? customerName
+        : type;
 
       agentActivity.insertAdjacentHTML("beforeend", `
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-              <span class="badge ${badgeColor}" style="font-size:10px;">${type}</span>
+              <span class="badge ${badgeColor}" style="font-size:10px;">${badgeLabel}</span>
               <span class="text-muted" style="font-size:11px;">${time}</span>
             </div>
             <p class="mb-0 text-muted" style="font-size:12px;">${message}</p>
@@ -154,6 +164,7 @@
     }
 
     const conversationId = {{ conversation.id }};
+    const customerName = "{{ conversation.user.first_name }} {{ conversation.user.last_name }}";
     const source = new EventSource(`/support/dashboard/stream/${conversationId}/`); // establishing SSE connection
 
     source.onmessage = (e) => {
