@@ -4,7 +4,7 @@
 
 Sophie does not guess. She looks up live order and delivery data, then answers in plain language. When a refund decision is needed, she escalates to a **manager agent**. If the case looks suspicious, the manager can call a **risk agent** that scores the customer’s order and refund patterns (LOW / MEDIUM / HIGH) before a final approve or deny recommendation.
 
-The goal of this project is to show a Use Case for multi-agent customer-support workflow inside a real Django app: authenticated users, persisted conversations, agent tool calls, and audit logs for every escalation, verdict and audit logs.
+The goal of this project is to show a Use Case for multi-agent customer-support workflow inside a real Django app: authenticated users, persisted conversations, agent tool calls, and audit logs for every escalation, and verdict.
 
 
 ## What this project accomplishes
