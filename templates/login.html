@@ -8,14 +8,6 @@
 <div class="login-card">
   <div class="brand">
     <h4><a href="{% url 'home' %}">Harper Studio</a></h4>
-    <p>Customer Portal</p>
-    <p class="brand-links">
-      <a href="{% url 'orders_list' %}">My Orders</a>
-      {% if request.user.is_staff %}
-        <span class="sep"> · </span>
-        <a href="{% url 'dashboard' %}">Support Dashboard</a>
-      {% endif %}
-    </p>
   </div>
 
   {% if form.errors %}

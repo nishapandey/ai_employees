@@ -1,23 +1,70 @@
 # Harper Studio — AI Customer Support
 
-**WIP.** Harper Studio is a Django app: AI “employees” for an art gallery storefront. Collectors log in to browse their painting orders, check shipment status, review refund history, and chat with **Sophie**, a tool-calling support agent.
+**WIP.** Harper Studio is a Django app: AI "support agents" for an art gallery storefront. Collectors log in to browse their painting orders, check shipment status, review refund history, and chat with **Sophie**, a tool-calling support agent.
 
 Sophie does not guess. She looks up live order and delivery data, then answers in plain language. When a refund decision is needed, she escalates to a **manager agent**. If the case looks suspicious, the manager can call a **risk agent** that scores the customer’s order and refund patterns (LOW / MEDIUM / HIGH) before a final approve or deny recommendation.
 
 The goal of this project is to show a practical multi-agent customer-support workflow inside a real Django app: authenticated users, persisted conversations, agent tool calls, and audit logs for every escalation and verdict.
 
+This project is meant to show a practical multi-agent workflow inside a real web app: authentication, shopping, persisted orders/conversations, tool-calling agents, and staff-visible audit logs.
+
+## What this project accomplishes
+
+- End-to-end gallery shopping: Basic catalog → cart → login-gated checkout → orders in PostgreSQL
+- Customer self-service: order history, tracking, refund history, and in-order chat with Sophie
+- Multi-agent support: Sophie → manager → risk, with tool calls and verdicts stored as `AgentLog`s
+- Staff visibility: a support dashboard to inspect conversations, escalations, and risk flags
+- Demo data for happy-path collectors plus a high-risk fraud fixture for agent testing
+
+## Screenshots
+
+### Storefront catalog
+
+![Home catalog](docs/screenshots/01-home-catalog.png)
+
+### Login & registration
+
+![Login](docs/screenshots/02-login.png)
+
+![Register](docs/screenshots/03-register.png)
+
+### Orders & Sophie chat
+
+![Orders list](docs/screenshots/04-orders-list.png)
+
+![Order detail](docs/screenshots/05-order-detail.png)
+
+![Order chat with Sophie](docs/screenshots/06-order-chat.png)
+
+### Cart & checkout
+
+![Cart checkout](docs/screenshots/07-cart-checkout.png)
+
+### Staff support dashboard
+
+![Support dashboard](docs/screenshots/08-support-dashboard.png)
+
+![Conversation agent logs](docs/screenshots/09-conversation-agent-logs.png)
+
 ## Features
 
 | Feature | What it does |
 |---|---|
-| **Login** | Collectors sign in with username/email + password |
-| **Orders list** | Shows the signed-in user's painting orders with product thumbnails |
-| **Order detail** | Order status, tracking, delivery address, refund history, and chat |
-| **Sophie (support agent)** | Chat agent that uses tools for order lookup, refund history, and delivery status |
-| **Manager agent** | Makes refund approve/deny decisions when Sophie escalates |
-| **Risk agent** | Assesses fraud risk from order/refund patterns when the manager asks |
-| **Agent logs** | Stores tool calls, escalations, and verdicts on each conversation |
-| **Demo + fraud fixtures** | Seed normal customers and a high-risk fraud test user |
+| **Storefront catalog** | Public home page of in-stock paintings/prints with images and prices |
+| **Session cart** | Add / update / remove items; cart count in the navbar |
+| **Place order** | Logged-in checkout writes one pending `Order` per cart unit with delivery address |
+| **Register** | New collectors create an account (name, email, password) and are signed in |
+| **Login / logout** | Email or username + password auth |
+| **My Orders** | Signed-in order list with thumbnails, status badges, and amounts |
+| **Order detail** | Status, amount, carrier, tracking, delivery address, refund history |
+| **Sophie (support agent)** | Chat agent with tools for order lookup, refund history, and delivery status |
+| **Manager agent** | Approves or denies refunds when Sophie escalates |
+| **Risk agent** | Scores fraud risk (LOW / MEDIUM / HIGH) from order/refund patterns |
+| **Agent logs** | Persists tool calls, escalations, and verdicts on each conversation |
+| **Staff support dashboard** | Staff-only conversation list + transcript / activity view |
+| **Role-aware nav** | Shop, Cart, My Orders everywhere; Support Dashboard for `is_staff` users |
+| **Demo + fraud fixtures** | Seeded collectors, products, orders, and a high-risk fraud test user |
+| **Django admin** | Manage products, orders, refunds, conversations |
 
 ## How the chat flow works
 
@@ -89,22 +136,27 @@ flowchart LR
 
 ```text
 ai_employees/
-├── ai_employees/          # Django project settings + URLs
-├── orders/                # Products, orders, refunds, fixtures
-├── support/               # Chat views, agents, tools, tracking data
-├── templates/             # Login, orders list, order detail + chat UI
+├── ai_employees/          # Django settings, URLs, email/username auth backend
+├── orders/                # Products, cart, checkout, orders, refunds, fixtures
+├── support/               # Chat views, agents, tools, tracking data, dashboard
+├── templates/             # Shared base/navbar + page templates
+├── static/                # Shared CSS + order chat JS
 ├── media/products/        # Product images
+├── docs/screenshots/      # README screenshots
 └── manage.py
 ```
 
 ### Key modules
 
 - `orders/models.py` — `Product`, `Order`, `RefundRequest`
+- `orders/cart.py` — Session cart helpers
+- `orders/forms.py` — Registration form
+- `orders/views.py` — Home, cart, checkout, register, orders
 - `support/models.py` — `Conversation`, `Message`, `AgentLog`
 - `support/agent.py` — Sophie, manager, and risk agents + tool loop
 - `support/tools.py` — Tool implementations used by the agents
 - `support/tracking_data.py` — Mock carrier tracking responses
-- `support/views.py` — `POST /support/chat/<order_id>/`
+- `support/views.py` — Chat API + staff dashboard
 
 ## Setup
 
@@ -154,27 +206,34 @@ python manage.py loaddata orders/fixtures/fraud_test_data.json
 python manage.py runserver
 ```
 
-Open [http://127.0.0.1:8000/login/](http://127.0.0.1:8000/login/).
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
 
 ## Demo accounts
 
-| Username | Password | Notes |
+| Username / email | Password | Notes |
 |---|---|---|
-| `admin` / `alex.morgan@harperstudio.com` | `test123` | Staff / admin |
+| `admin` / `alex.morgan@harperstudio.com` | `test123` | Staff / admin — sees Support Dashboard |
 | `james.carter` | `test123` | Regular collector |
 | `emily.brooks` | `test123` | Regular collector |
 | `michael.reed` | `test123` | Regular collector |
 | `fraud_test` | `test123` | High-risk refund pattern for agent testing |
 
+Or create a new account at `/register/`.
+
 ## Useful URLs
 
 | Path | Purpose |
 |---|---|
-| `/login/` | Customer login |
+| `/` | Storefront catalog |
+| `/register/` | Create a collector account |
+| `/login/` | Customer / staff login |
+| `/cart/` | Cart + place order |
 | `/orders/` | My orders |
 | `/orders/<id>/` | Order detail + Sophie chat |
+| `/support/dashboard/` | Staff conversation list |
+| `/support/conversation/<id>/` | Staff transcript + agent activity |
 | `/admin/` | Django admin |
-| `/support/chat/<order_id>/` | Chat API (POST JSON `{"message": "..."}`) |
+| `/support/chat/<order_id>/` | Chat API (`POST` JSON `{"message": "..."}`) |
 
 ## Agent tools
 
@@ -193,4 +252,17 @@ Open [http://127.0.0.1:8000/login/](http://127.0.0.1:8000/login/).
 - PostgreSQL + `psycopg`
 - OpenAI-compatible chat API (`openai` Python SDK)
 - Pillow for product images
-- Bootstrap templates
+- Bootstrap + shared static CSS/JS
+
+## TODO / roadmap
+
+- [ ] **Payment gateway** — Stripe/PayPal (or similar) instead of instant pending orders
+- [ ] **Inventory / stock decrement** on successful purchase
+- [ ] **Order confirmation emails** (and optional shipping updates)
+- [ ] **Real carrier tracking APIs** instead of `tracking_data.py` mocks
+- [ ] **Refund workflow UI** for customers (request form) + staff approve/deny actions that update `RefundRequest`
+- [ ] **Product detail pages** and richer catalog filters/search
+- [ ] **Shipping address book** on the user profile
+- [ ] **Rate limiting / abuse controls** on chat and registration
+- [ ] **Tests** for cart, checkout, register, and agent tool routing
+- [ ] **Production hardening** — static/media serving, HTTPS, secrets management, deployment docs
