@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
@@ -7,12 +8,30 @@ from django.views.decorators.http import require_POST
 from support.models import Conversation
 
 from . import cart as cart_utils
+from .forms import RegisterForm
 from .models import Order, Product, RefundRequest
 
 
 def home(request):
     products = Product.objects.filter(in_stock=True).order_by('name')
     return render(request, 'home.html', {'products': products})
+
+
+def register(request):
+    if request.user.is_authenticated:
+        return redirect('orders_list')
+
+    form = RegisterForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        user = form.save()
+        login(request, user)
+        messages.success(request, 'Welcome to Harper Studio — your account is ready.')
+        next_url = request.GET.get('next') or request.POST.get('next') or ''
+        if next_url.startswith('/'):
+            return redirect(next_url)
+        return redirect('orders_list')
+
+    return render(request, 'register.html', {'form': form})
 
 
 @require_POST
