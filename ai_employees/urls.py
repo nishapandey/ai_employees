@@ -17,20 +17,13 @@ Including another URLconf
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path, include
 from django.contrib.auth import views as auth_views
-
-from orders import views as orders_views
+from django.urls import include, path
 
 urlpatterns = [
-    path('', orders_views.home, name='home'),
-    path('cart/', orders_views.cart_detail, name='cart_detail'),
-    path('cart/add/<int:product_id>/', orders_views.add_to_cart, name='add_to_cart'),
-    path('cart/update/<int:product_id>/', orders_views.update_cart, name='update_cart'),
-    path('cart/remove/<int:product_id>/', orders_views.remove_from_cart, name='remove_from_cart'),
+    path('', include('orders.urls')),
     path('admin/', admin.site.urls),
     path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
-    path('orders/', include('orders.urls')),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('support/', include('support.urls')),
 ]
