@@ -4,13 +4,12 @@
 
 Sophie does not guess. She looks up live order and delivery data, then answers in plain language. When a refund decision is needed, she escalates to a **manager agent**. If the case looks suspicious, the manager can call a **risk agent** that scores the customer’s order and refund patterns (LOW / MEDIUM / HIGH) before a final approve or deny recommendation.
 
-The goal of this project is to show a practical multi-agent customer-support workflow inside a real Django app: authenticated users, persisted conversations, agent tool calls, and audit logs for every escalation and verdict.
+The goal of this project is to show a Use Case for multi-agent customer-support workflow inside a real Django app: authenticated users, persisted conversations, agent tool calls, and audit logs for every escalation, verdict and audit logs.
 
-This project is meant to show a practical multi-agent workflow inside a real web app: authentication, shopping, persisted orders/conversations, tool-calling agents, and staff-visible audit logs.
 
 ## What this project accomplishes
 
-- End-to-end gallery shopping: Basic catalog → cart → login-gated checkout → orders in PostgreSQL
+- Very Basic End-to-end gallery shopping: catalog → cart → login-gated checkout → orders in PostgreSQL
 - Customer self-service: order history, tracking, refund history, and in-order chat with Sophie
 - Multi-agent support: Sophie → manager → risk, with tool calls and verdicts stored as `AgentLog`s
 - Staff visibility: a support dashboard to inspect conversations, escalations, and risk flags
